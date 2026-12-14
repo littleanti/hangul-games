@@ -1,0 +1,8 @@
+{
+  "name": "hangul-games",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
