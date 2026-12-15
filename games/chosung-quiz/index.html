@@ -2,40 +2,42 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>초성 퀴즈 — 한글 공부 게임</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <main class="container">
 
-  <section id="start-screen" class="screen centered">
+  <section id="start-screen" class="screen start-screen">
+    <div class="start-emoji" aria-hidden="true">🎨</div>
     <h1>초성 퀴즈</h1>
     <p class="subtitle">그림을 보고 단어를 맞혀봐요 🧩</p>
-    <button id="start-btn" type="button">시작하기 🚀</button>
+    <button id="start-btn" class="btn big" type="button">시작하기 🚀</button>
   </section>
 
   <section id="play-screen" class="screen" hidden>
-    <div class="card">
-      <div class="emoji" id="emoji"></div>
-      <div class="word" id="word"></div>
+    <div class="question-card">
+      <div class="visual-area"><span class="emoji-display" id="emoji"></span></div>
+      <div class="word-display" id="word"></div>
     </div>
-    <div class="actions">
-      <div class="button-row" id="check-row">
-        <button id="check-btn" type="button">정답 확인 ✨</button>
-      </div>
-      <div class="button-row" id="result-row" hidden>
-        <button id="correct-btn" type="button">맞혔어요! ⭕</button>
-        <button id="wrong-btn" type="button">틀렸어요 ❌</button>
-      </div>
+    <div class="button-row" id="check-row">
+      <button id="check-btn" class="btn big" type="button">정답 확인 ✨</button>
+    </div>
+    <div class="button-row" id="result-row" hidden>
+      <button id="correct-btn" class="btn mint" type="button">맞혔어요! ⭕</button>
+      <button id="wrong-btn" class="btn red" type="button">틀렸어요 ❌</button>
     </div>
   </section>
 
-  <section id="end-screen" class="screen centered" hidden>
+  <section id="end-screen" class="screen end-screen" hidden>
     <h2>끝났어요!</h2>
-    <p class="final-score"><span id="final-score">0</span> / <span id="final-total">10</span></p>
-    <button id="again-btn" type="button">다시 하기 🔄</button>
+    <p class="final-score"><span class="num" id="final-score">0</span> / <span id="final-total">10</span></p>
+    <button id="again-btn" class="btn big" type="button">다시 하기 🔄</button>
   </section>
 
 </main>

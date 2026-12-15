@@ -1,63 +1,127 @@
-/* 꾸미기 전의 기본 화면: 시스템 글꼴, 큰 버튼, 폰 너비 한 줄. */
+/* 초성 퀴즈 — 아이 눈높이 꾸미기. 색은 아래 이름표에 있는 것만 쓴다. */
 
-* { box-sizing: border-box; }
+:root {
+  --cream: #FFF6E4;
+  --coral: #FF7757;
+  --coral-dark: #D45A40;
+  --mint: #6BCAB8;
+  --mint-dark: #4FA192;
+  --navy: #2D3047;
+  --yellow: #FFD166;
+  --pink: #FFB5B5;
+  --red: #E84545;
+  --red-dark: #B63333;
+  --text-dim: #6B6E82;
+  --shadow: rgba(45, 48, 71, 0.15);
+
+  --font-round: 'Jua', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-body: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; }
+html, body { height: 100%; }
 
+/* 바탕: 크림색 위에 분홍·민트·노랑 동그라미 무늬 */
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  background: #fff;
-  color: #222;
+  font-family: var(--font-body);
+  color: var(--navy);
   word-break: keep-all;
-}
-
-.container {
-  max-width: 480px;
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 181, 181, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(107, 202, 184, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 209, 102, 0.15) 0%, transparent 55%);
   min-height: 100vh;
   min-height: 100dvh;
-  margin: 0 auto;
-  padding: 24px 20px;
   display: flex;
-  flex-direction: column;
+  align-items: safe center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+           max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
 }
 
-.screen { flex: 1; display: flex; flex-direction: column; }
-.centered { justify-content: center; text-align: center; gap: 16px; }
+.container { width: 100%; max-width: 500px; }
 
-h1 { margin: 0; font-size: 36px; }
-h2 { margin: 0; font-size: 32px; }
-.subtitle { margin: 0 0 24px; font-size: 18px; color: #555; }
+.screen { animation: fadeIn 0.4s ease; }
 
-button {
-  width: 100%;
-  min-height: 64px;
-  padding: 12px 16px;
-  border: 1px solid #bbb;
-  border-radius: 12px;
-  background: #f2f2f2;
-  color: #222;
-  font: inherit;
-  font-size: 22px;
-  font-weight: 700;
+/* ── 통통한 버튼 ── */
+.btn {
+  font-family: var(--font-round);
+  font-size: 1.2rem;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 100px;
+  background: var(--coral);
+  color: #fff;
   cursor: pointer;
   touch-action: manipulation;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 0 var(--coral-dark), 0 8px 18px var(--shadow);
+  transition: transform 0.12s, box-shadow 0.12s;
 }
-button:active { background: #e0e0e0; }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--coral-dark), 0 3px 8px var(--shadow); }
+.btn.mint { background: var(--mint); box-shadow: 0 5px 0 var(--mint-dark), 0 8px 18px var(--shadow); }
+.btn.mint:active { box-shadow: 0 1px 0 var(--mint-dark), 0 3px 8px var(--shadow); }
+.btn.red { background: var(--red); box-shadow: 0 5px 0 var(--red-dark), 0 8px 18px var(--shadow); }
+.btn.red:active { box-shadow: 0 1px 0 var(--red-dark), 0 3px 8px var(--shadow); }
+.btn.big { font-size: 1.45rem; padding: 16px 44px; }
 
-.card {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
+.button-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+/* ── 첫 화면 ── */
+.start-screen { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px; text-align: center; }
+.start-emoji { display: inline-block; font-size: 5rem; animation: float 3s ease-in-out infinite; }
+.start-screen h1 {
+  font-family: var(--font-round);
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--coral);
+  letter-spacing: 2px;
+  text-shadow: 4px 4px 0 var(--yellow);
+  transform: rotate(-2deg);
 }
-.emoji { font-size: 120px; line-height: 1.15; }
-.word { min-height: 1.3em; font-size: 56px; font-weight: 800; letter-spacing: 0.08em; }
+.subtitle { font-family: var(--font-round); font-size: clamp(0.9rem, 3vw, 1.2rem); color: var(--text-dim); }
 
-.actions { padding-bottom: 8px; }
-.button-row { display: flex; gap: 12px; }
+/* ── 문제 카드 ── */
+.question-card {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding: 28px 20px 32px;
+  background: #fff;
+  border: 3px solid var(--navy);
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--navy), 0 15px 30px var(--shadow);
+  text-align: center;
+  transform: rotate(-1deg);
+}
+.visual-area { min-height: 130px; margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: center; }
+.emoji-display { display: block; font-size: 6.5rem; line-height: 1; animation: gentleBounce 3s ease-in-out infinite; }
+.word-display {
+  min-height: 1.2em;
+  margin-top: 0.6rem;
+  font-family: var(--font-round);
+  font-size: 2.8rem;
+  letter-spacing: 0.4rem;
+  color: var(--coral);
+  transition: color 0.4s ease;
+}
+.word-display.revealed { color: var(--navy); animation: pop 0.5s ease; }
 
-.final-score { margin: 8px 0 24px; font-size: 72px; font-weight: 800; }
+/* ── 끝 화면 ── */
+.end-screen { padding: 20px 16px; text-align: center; }
+.end-screen h2 { margin-bottom: 0.6rem; font-family: var(--font-round); font-size: 2.1rem; font-weight: 400; color: var(--coral); }
+.final-score { margin: 1rem 0 1.6rem; font-family: var(--font-round); font-size: 4rem; color: var(--navy); }
+.final-score .num { color: var(--coral); }
+
+/* ── 움직임 ── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -25,12 +25,14 @@ function showQuestion() {
   const q = questions[index];
   $('emoji').textContent = q.emoji;
   $('word').textContent = toChoseong(q.word);
+  $('word').classList.remove('revealed');
   $('check-row').hidden = false;
   $('result-row').hidden = true;
 }
 
 function revealAnswer() {
   $('word').textContent = questions[index].word;
+  $('word').classList.add('revealed');
   $('check-row').hidden = true;
   $('result-row').hidden = false;
 }
