@@ -47,6 +47,12 @@ function markAnswer(correct) {
   else showEnd();
 }
 
+/** 게임을 그만둔다 — 지금까지 푼 문제로 판을 끝낸다. */
+function quitGame() {
+  questions = questions.slice(0, index);
+  showEnd();
+}
+
 function showEnd() {
   $('final-score').textContent = score;
   $('final-total').textContent = questions.length;
@@ -60,3 +66,5 @@ $('check-btn').addEventListener('click', revealAnswer);
 $('correct-btn').addEventListener('click', () => markAnswer(true));
 $('wrong-btn').addEventListener('click', () => markAnswer(false));
 $('again-btn').addEventListener('click', () => startGame());
+$('quit-btn').addEventListener('click', quitGame);
+$('home-btn').addEventListener('click', () => show('start'));

@@ -69,6 +69,9 @@ body {
 .btn.red { background: var(--red); box-shadow: 0 5px 0 var(--red-dark), 0 8px 18px var(--shadow); }
 .btn.red:active { box-shadow: 0 1px 0 var(--red-dark), 0 3px 8px var(--shadow); }
 .btn.big { font-size: 1.45rem; padding: 16px 44px; }
+.btn.small { font-size: 1rem; padding: 10px 20px; }
+.btn.ghost { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+.btn.ghost:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--navy); }
 
 .button-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
@@ -107,6 +110,24 @@ body {
 .btn.level-3 { background: var(--coral); box-shadow: 0 5px 0 var(--navy); }
 .btn.level-3:active { box-shadow: 0 1px 0 var(--navy); }
 
+/* ── 문제 화면 머리줄: 그만두고 돌아가는 작은 버튼 ── */
+.game-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.quit-btn {
+  padding: 4px 12px;
+  border: 2px solid var(--navy);
+  border-radius: 100px;
+  background: none;
+  color: var(--navy);
+  font-family: var(--font-round);
+  font-size: 0.8rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+.quit-btn:hover, .quit-btn:active { opacity: 1; }
+.quit-btn:active { transform: scale(0.95); }
+
 /* ── 문제 카드 ── */
 .question-card {
   position: relative;
@@ -137,6 +158,7 @@ body {
 .end-screen h2 { margin-bottom: 0.6rem; font-family: var(--font-round); font-size: 2.1rem; font-weight: 400; color: var(--coral); }
 .final-score { margin: 1rem 0 1.6rem; font-family: var(--font-round); font-size: 4rem; color: var(--navy); }
 .final-score .num { color: var(--coral); }
+.end-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
 /* ── 움직임 ── */
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
