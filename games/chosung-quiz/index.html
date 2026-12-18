@@ -17,7 +17,20 @@
     <div class="start-emoji" aria-hidden="true">🎨</div>
     <h1>초성 퀴즈</h1>
     <p class="subtitle">그림을 보고 단어를 맞혀봐요 🧩</p>
-    <button id="start-btn" class="btn big" type="button">시작하기 🚀</button>
+    <div class="level-pick">
+      <p class="level-label" id="level-label">레벨을 선택하세요</p>
+      <div class="level-buttons" role="group" aria-labelledby="level-label">
+        <button class="btn level-btn level-1" type="button" data-level="1">
+          <span aria-hidden="true">🌱</span><span class="level-name">레벨 1</span><small>1-2글자</small>
+        </button>
+        <button class="btn level-btn level-2" type="button" data-level="2">
+          <span aria-hidden="true">🌿</span><span class="level-name">레벨 2</span><small>3글자</small>
+        </button>
+        <button class="btn level-btn level-3" type="button" data-level="3">
+          <span aria-hidden="true">🌳</span><span class="level-name">레벨 3</span><small>4글자+</small>
+        </button>
+      </div>
+    </div>
   </section>
 
   <section id="play-screen" class="screen" hidden>

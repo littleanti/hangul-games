@@ -1,7 +1,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { toChoseong, pickQuestions, QUESTIONS_PER_ROUND } from '../games/chosung-quiz/quiz.js';
+import { toChoseong, pickQuestions, wordsForLevel, LEVELS, QUESTIONS_PER_ROUND } from '../games/chosung-quiz/quiz.js';
 import { WORDS } from '../games/chosung-quiz/words.js';
+
+const lengthOf = (w) => [...w.word].length;
+
+test('레벨: 1 = 1~2글자, 2 = 3글자, 3 = 4글자 이상', () => {
+  assert.deepEqual(LEVELS.map((l) => l.level), [1, 2, 3]);
+  assert.ok(wordsForLevel(WORDS, 1).every((w) => lengthOf(w) <= 2));
+  assert.ok(wordsForLevel(WORDS, 2).every((w) => lengthOf(w) === 3));
+  assert.ok(wordsForLevel(WORDS, 3).every((w) => lengthOf(w) >= 4));
+  assert.ok(wordsForLevel(WORDS, 3).some((w) => w.word === '아이스크림'));
+});
+
+test('레벨: 세 레벨을 합치면 빠짐도 겹침도 없이 전체 단어', () => {
+  const all = LEVELS.flatMap((l) => wordsForLevel(WORDS, l.level).map((w) => w.word));
+  assert.equal(all.length, WORDS.length);
+  assert.equal(new Set(all).size, WORDS.length);
+});
+
+test('레벨: 없는 레벨은 오류', () => {
+  assert.throws(() => wordsForLevel(WORDS, 4), RangeError);
+});
 
 test('초성 뽑기: 사과 → ㅅㄱ', () => {
   assert.equal(toChoseong('사과'), 'ㅅㄱ');
@@ -50,11 +70,18 @@ test('문제 뽑기: 같은 random이면 같은 순서', () => {
   assert.deepEqual(a, b);
 });
 
-test('단어: 25개, 다섯 종류 5개씩', () => {
-  assert.equal(WORDS.length, 25);
+test('단어: 35개, 다섯 종류 7개씩', () => {
+  assert.equal(WORDS.length, 35);
   const byCategory = {};
   for (const w of WORDS) byCategory[w.category] = (byCategory[w.category] ?? 0) + 1;
-  assert.deepEqual(byCategory, { 과일: 5, 동물: 5, 탈것: 5, 음식: 5, 자연: 5 });
+  assert.deepEqual(byCategory, { 과일: 7, 동물: 7, 탈것: 7, 음식: 7, 자연: 7 });
+});
+
+test('레벨: 어느 레벨을 골라도 한 판(10문제)이 다 나온다', () => {
+  for (const { level } of LEVELS) {
+    assert.ok(wordsForLevel(WORDS, level).length >= QUESTIONS_PER_ROUND, `레벨 ${level}`);
+    assert.equal(pickQuestions(wordsForLevel(WORDS, level), QUESTIONS_PER_ROUND).length, 10, `레벨 ${level}`);
+  }
 });
 
 test('단어: 모두 한글이고 그림(이모지)이 있다', () => {

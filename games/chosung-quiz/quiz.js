@@ -2,6 +2,23 @@
 
 export const QUESTIONS_PER_ROUND = 10;
 
+/** 레벨은 글자 수로 나눈다. 레벨 1 = 1~2글자, 레벨 2 = 3글자, 레벨 3 = 4글자 이상. */
+export const LEVELS = [
+  { level: 1, min: 1, max: 2 },
+  { level: 2, min: 3, max: 3 },
+  { level: 3, min: 4, max: Infinity },
+];
+
+/** 고른 레벨의 글자 수에 맞는 단어만 돌려준다. 원래 목록은 바꾸지 않는다. */
+export function wordsForLevel(words, level) {
+  const range = LEVELS.find((l) => l.level === level);
+  if (!range) throw new RangeError(`없는 레벨: ${level}`);
+  return words.filter((w) => {
+    const length = [...w.word].length;
+    return length >= range.min && length <= range.max;
+  });
+}
+
 const CHOSEONG = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
 const HANGUL_FIRST = 0xac00; // 가
 const HANGUL_LAST = 0xd7a3; // 힣

@@ -1,10 +1,11 @@
-// 초성 퀴즈 화면: 시작 → 문제 → 끝.
+// 초성 퀴즈 화면: 시작(레벨 고르기) → 문제 → 끝.
 import { WORDS } from './words.js';
-import { toChoseong, pickQuestions, QUESTIONS_PER_ROUND } from './quiz.js';
+import { toChoseong, pickQuestions, wordsForLevel, QUESTIONS_PER_ROUND } from './quiz.js';
 
 const $ = (id) => document.getElementById(id);
 const SCREENS = ['start', 'play', 'end'];
 
+let level = 1;
 let questions = [];
 let index = 0;
 let score = 0;
@@ -13,8 +14,10 @@ function show(name) {
   for (const s of SCREENS) $(`${s}-screen`).hidden = s !== name;
 }
 
-function startGame() {
-  questions = pickQuestions(WORDS, QUESTIONS_PER_ROUND);
+/** 고른 레벨로 새 판을 시작한다. 레벨을 주지 않으면(다시 하기) 지난 레벨 그대로. */
+function startGame(chosen = level) {
+  level = chosen;
+  questions = pickQuestions(wordsForLevel(WORDS, level), QUESTIONS_PER_ROUND);
   index = 0;
   score = 0;
   show('play');
@@ -50,8 +53,10 @@ function showEnd() {
   show('end');
 }
 
-$('start-btn').addEventListener('click', startGame);
+for (const btn of document.querySelectorAll('.level-btn')) {
+  btn.addEventListener('click', () => startGame(Number(btn.dataset.level)));
+}
 $('check-btn').addEventListener('click', revealAnswer);
 $('correct-btn').addEventListener('click', () => markAnswer(true));
 $('wrong-btn').addEventListener('click', () => markAnswer(false));
-$('again-btn').addEventListener('click', startGame);
+$('again-btn').addEventListener('click', () => startGame());
