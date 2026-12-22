@@ -26,6 +26,11 @@ function startGame(chosen = level) {
 
 function showQuestion() {
   const q = questions[index];
+  $('current-num').textContent = index + 1;
+  $('total-num').textContent = questions.length;
+  $('score').textContent = score;
+  $('progress-fill').style.width = `${(index / questions.length) * 100}%`; // 푼 문제만큼
+  $('category').textContent = q.category;
   $('emoji').textContent = q.emoji;
   $('word').textContent = toChoseong(q.word);
   $('word').classList.remove('revealed');

@@ -2,6 +2,7 @@
 // 화면 코드(main.js)는 브라우저의 document가 필요해서, 버튼 이동에 쓰는 만큼만 흉내 낸 가짜 document로 불러온다.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { WORDS } from '../games/chosung-quiz/words.js';
 
 function fakeElement(extra = {}) {
   const listeners = {};
@@ -9,6 +10,7 @@ function fakeElement(extra = {}) {
     hidden: false,
     textContent: '',
     dataset: {},
+    style: {},
     classList: { add() {}, remove() {} },
     addEventListener(type, fn) { listeners[type] = fn; },
     click() { listeners.click?.(); },
@@ -57,4 +59,41 @@ test('끝난 화면에서 홈으로를 누르면 처음 화면이 보인다', ()
   assert.deepEqual(visibleScreen(), ['end']);
   $('home-btn').click();
   assert.deepEqual(visibleScreen(), ['start']);
+});
+
+/** 문제 화면 머리줄에 지금 보이는 것: 번호, 전체 문제 수, 맞힌 개수, 막대 길이 */
+const status = () => ({
+  number: Number($('current-num').textContent),
+  total: Number($('total-num').textContent),
+  score: Number($('score').textContent),
+  bar: $('progress-fill').style.width,
+});
+
+test('문제를 풀 때마다 번호·맞힌 개수·막대가 바뀐다', () => {
+  levelButtons[0].click();
+  assert.deepEqual(status(), { number: 1, total: 10, score: 0, bar: '0%' });
+  answer(2);
+  assert.deepEqual(status(), { number: 3, total: 10, score: 2, bar: '20%' });
+  $('check-btn').click();
+  $('wrong-btn').click();
+  assert.deepEqual(status(), { number: 4, total: 10, score: 2, bar: '30%' });
+});
+
+test('그림마다 맞는 종류가 보인다', () => {
+  for (const button of levelButtons) {
+    button.click();
+    for (let i = 0; i < 10; i++) {
+      const shown = WORDS.find((w) => w.emoji === $('emoji').textContent);
+      assert.equal($('category').textContent, shown.category, shown.word);
+      answer(1);
+    }
+  }
+});
+
+test('그만두고 새로 시작하면 번호·맞힌 개수·막대가 처음으로 돌아간다', () => {
+  levelButtons[1].click();
+  answer(5);
+  $('quit-btn').click();
+  levelButtons[1].click();
+  assert.deepEqual(status(), { number: 1, total: 10, score: 0, bar: '0%' });
 });

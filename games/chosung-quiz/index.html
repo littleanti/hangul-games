@@ -36,8 +36,12 @@
   <section id="play-screen" class="screen" hidden>
     <div class="game-header">
       <button id="quit-btn" class="quit-btn" type="button">🏠 홈으로</button>
+      <span class="progress-text">문제 <span id="current-num">1</span> / <span id="total-num">10</span></span>
+      <span class="score-badge"><span role="img" aria-label="맞힌 개수">🏆</span> <span id="score">0</span></span>
     </div>
+    <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="question-card">
+      <span class="category-tag" id="category"></span>
       <div class="visual-area"><span class="emoji-display" id="emoji"></span></div>
       <div class="word-display" id="word"></div>
     </div>
