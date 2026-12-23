@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { toChoseong, pickQuestions, wordsForLevel, LEVELS, QUESTIONS_PER_ROUND } from '../games/chosung-quiz/quiz.js';
+import { toChoseong, pickQuestions, wordsForLevel, praiseFor, LEVELS, QUESTIONS_PER_ROUND } from '../games/chosung-quiz/quiz.js';
 import { WORDS } from '../games/chosung-quiz/words.js';
 
 const lengthOf = (w) => [...w.word].length;
@@ -94,4 +94,26 @@ test('단어: 모두 한글이고 그림(이모지)이 있다', () => {
 test('단어: 같은 단어도, 같은 초성도 없다', () => {
   assert.equal(new Set(WORDS.map((w) => w.word)).size, WORDS.length);
   assert.equal(new Set(WORDS.map((w) => toChoseong(w.word))).size, WORDS.length);
+});
+
+test('칭찬: 10문제 중 맞힌 개수에 따라 네 가지', () => {
+  const titles = Array.from({ length: 11 }, (_, score) => praiseFor(score, 10).title);
+  assert.deepEqual(titles, [
+    ...Array(4).fill('다시 해볼까요?'), // 0~3개
+    ...Array(3).fill('잘했어요!'), // 4~6개
+    ...Array(3).fill('정말 잘했어요!'), // 7~9개
+    '완벽해요! 천재!', // 10개
+  ]);
+});
+
+test('칭찬: 단계마다 다른 이모지 3개', () => {
+  const emojis = [10, 7, 4, 0].map((score) => praiseFor(score, 10).emojis);
+  assert.deepEqual(emojis, ['🏆👑✨', '🎉⭐🎊', '😊👍💫', '💪🌱📚']);
+});
+
+test('칭찬: 개수가 아니라 비율로 정한다', () => {
+  assert.equal(praiseFor(5, 5).title, '완벽해요! 천재!');
+  assert.equal(praiseFor(14, 20).title, '정말 잘했어요!');
+  assert.equal(praiseFor(13, 20).title, '잘했어요!');
+  assert.equal(praiseFor(7, 20).title, '다시 해볼까요?');
 });

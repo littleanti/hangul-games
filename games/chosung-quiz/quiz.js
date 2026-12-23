@@ -48,3 +48,17 @@ export function pickQuestions(words, count, random = Math.random) {
   }
   return pool.slice(0, Math.min(count, pool.length));
 }
+
+/** 끝났을 때의 칭찬. 위에서부터 맞힌 비율이 from 이상인 첫 단계를 쓴다. */
+const PRAISES = [
+  { from: 1, title: '완벽해요! 천재!', emojis: '🏆👑✨' },
+  { from: 0.7, title: '정말 잘했어요!', emojis: '🎉⭐🎊' },
+  { from: 0.4, title: '잘했어요!', emojis: '😊👍💫' },
+  { from: 0, title: '다시 해볼까요?', emojis: '💪🌱📚' },
+];
+
+/** 맞힌 만큼 다른 칭찬을 고른다. */
+export function praiseFor(score, total) {
+  const rate = total > 0 ? score / total : 0;
+  return PRAISES.find((p) => rate >= p.from);
+}

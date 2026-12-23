@@ -55,8 +55,11 @@
   </section>
 
   <section id="end-screen" class="screen end-screen" hidden>
-    <h2>끝났어요!</h2>
-    <p class="final-score"><span class="num" id="final-score">0</span> / <span id="final-total">10</span></p>
+    <div class="end-emojis" id="end-emojis" aria-hidden="true"></div>
+    <h2 id="end-title">끝났어요!</h2>
+    <p class="end-message">총 <span id="end-total">10</span>문제 중</p>
+    <p class="final-score"><span class="num" id="final-score">0</span> <span class="slash">/</span> <span id="final-total">10</span></p>
+    <p class="end-message" id="accuracy">정답률 0%</p>
     <button id="again-btn" class="btn big" type="button">다시 하기 🔄</button>
     <div class="end-buttons">
       <button id="home-btn" class="btn ghost small" type="button">🏠 홈으로</button>

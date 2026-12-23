@@ -1,6 +1,6 @@
 // 초성 퀴즈 화면: 시작(레벨 고르기) → 문제 → 끝.
 import { WORDS } from './words.js';
-import { toChoseong, pickQuestions, wordsForLevel, QUESTIONS_PER_ROUND } from './quiz.js';
+import { toChoseong, pickQuestions, wordsForLevel, praiseFor, QUESTIONS_PER_ROUND } from './quiz.js';
 
 const $ = (id) => document.getElementById(id);
 const SCREENS = ['start', 'play', 'end'];
@@ -53,8 +53,13 @@ function markAnswer(correct) {
 }
 
 function showEnd() {
+  const praise = praiseFor(score, questions.length);
+  $('end-emojis').textContent = praise.emojis;
+  $('end-title').textContent = praise.title;
   $('final-score').textContent = score;
   $('final-total').textContent = questions.length;
+  $('end-total').textContent = questions.length;
+  $('accuracy').textContent = `정답률 ${Math.round((score / questions.length) * 100)}%`;
   show('end');
 }
 

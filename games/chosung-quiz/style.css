@@ -190,15 +190,19 @@ body {
 
 /* ── 끝 화면 ── */
 .end-screen { padding: 20px 16px; text-align: center; }
+.end-emojis { margin: 0.8rem 0; font-size: 2.5rem; letter-spacing: 0.3rem; animation: wiggle 1.5s ease-in-out infinite; }
 .end-screen h2 { margin-bottom: 0.6rem; font-family: var(--font-round); font-size: 2.1rem; font-weight: 400; color: var(--coral); }
-.final-score { margin: 1rem 0 1.6rem; font-family: var(--font-round); font-size: 4rem; color: var(--navy); }
+.end-message { margin-bottom: 0.8rem; opacity: 0.85; }
+.final-score { margin: 1rem 0; font-family: var(--font-round); font-size: 4rem; color: var(--navy); }
 .final-score .num { color: var(--coral); }
+.final-score .slash { opacity: 0.4; }
 .end-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
 /* ── 움직임 ── */
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
 
 @media (prefers-reduced-motion: reduce) {

@@ -97,3 +97,37 @@ test('그만두고 새로 시작하면 번호·맞힌 개수·막대가 처음�
   levelButtons[1].click();
   assert.deepEqual(status(), { number: 1, total: 10, score: 0, bar: '0%' });
 });
+
+/** 한 판을 끝까지 푼다. 앞의 correct개만 맞히고 나머지는 틀린다. */
+function playRound(correct) {
+  levelButtons[0].click();
+  answer(correct);
+  for (let i = correct; i < 10; i++) {
+    $('check-btn').click();
+    $('wrong-btn').click();
+  }
+}
+
+test('끝 화면의 이모지와 칭찬이 맞힌 개수에 따라 바뀐다', () => {
+  const praise = {};
+  for (const correct of [10, 7, 6, 3]) {
+    playRound(correct);
+    assert.deepEqual(visibleScreen(), ['end']);
+    assert.equal(Number($('final-score').textContent), correct);
+    praise[correct] = `${$('end-emojis').textContent} ${$('end-title').textContent}`;
+  }
+  assert.deepEqual(praise, {
+    10: '🏆👑✨ 완벽해요! 천재!',
+    7: '🎉⭐🎊 정말 잘했어요!',
+    6: '😊👍💫 잘했어요!',
+    3: '💪🌱📚 다시 해볼까요?',
+  });
+});
+
+test('끝 화면에 전체 문제 수와 정답률이 보인다', () => {
+  for (const [correct, accuracy] of [[10, '정답률 100%'], [7, '정답률 70%'], [0, '정답률 0%']]) {
+    playRound(correct);
+    assert.equal(Number($('end-total').textContent), 10);
+    assert.equal($('accuracy').textContent, accuracy);
+  }
+});
